@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head> 
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Игорь Шарков. Резюме</title> 
+  <style>
+    * {
+     
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.5;
+      background: #f4f7fa;
+      color: #1e2a3a;
+      padding: 2rem 1rem;    
+    }
+
+    .container {
+      max-width: 1050px;
+      margin: 0 auto;
+      background:  #D42C2C;
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+      overflow: visible;  
+    }
+ 
+    /* Шапка — сетка из двух строк и двух колонок */
+    .header {
+      background: #D42C2C;
+      color: white;
+      padding: 3rem 2rem 4rem 2rem;  
+      display: grid;
+      grid-template-columns: 1fr auto;
+      grid-template-rows: auto auto;
+      gap: 1rem 2rem;
+      border-radius: 24px 24px 0 0;
+    }
+
+    /* Левая верхняя ячейка: имя */
+    .name-cell {
+      grid-column: 1 / 2;
+      grid-row: 1 / 2;
+    }
+
+    /* Блок имени: фиксированная высота, равная высоте фото */
+    .name {
+      height: 220px;               /* точно 220px, как у фото */
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .name span {
+      display: block;
+      font-size: 130px;            /* подобран, чтобы заполнить 220px */
+      line-height: 0.95;
+    }
+.name span:first-child {
+  margin-top: -23px;    /* сдвигает первую строку вверх */
+}
+    .name span:last-child {
+  margin-bottom: -7px;
+}
+    /* Правая верхняя ячейка: фото */
+    .photo-cell {
+      grid-column: 2 / 3;
+      grid-row: 1 / 2;
+    }
+
+    .photo {
+      width: 220px; 
+      height: 220px;
+      object-fit: cover;
+      border-radius: 50%; 
+      border: 14px solid white;
+      background: #cbd5e1;
+      box-sizing: border-box;
+    }
+
+    /* Левая нижняя ячейка: должность */
+    .job-cell {
+      grid-column: 1 / 2;
+      grid-row: 2 / 3;
+      align-self: end;            /* прижимаем к низу ячейки */
+    }
+
+    .job-title {
+      font-size: 1.5rem;
+      opacity: 0.95;
+      margin: 0;
+      padding: 0;
+      line-height: 1.3;
+      transform: translateY(32px); 
+      margin-left: 6px;  
+    }
+    
+
+    /* Правая нижняя ячейка: контакты */
+    .contacts-cell  {
+  grid-column: 2 / 3;
+  grid-row: 2 / 3;
+  align-self: end;
+  display: flex;
+  justify-content: flex-end;
+      
+}
+
+    .contacts {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 0.8rem;
+      flex-wrap: nowrap;
+      transform: translateY(30px);
+    }
+
+    .contacts a {
+      color: white;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.2rem;
+    }
+
+    .email-link {
+      border-bottom: 1px dotted rgba(255,255,255,0.5);
+      white-space: nowrap;
+      transform: translateY(5px);      
+    }
+
+    .social-icon {
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+      vertical-align: middle;
+    }
+
+    .contacts a:has(.social-icon) {
+      border-bottom: none;
+    }
+
+    /* Адаптивность для мобильных */
+    @media (max-width: 750px) {
+      .header {
+        display: flex;
+        flex-direction: column;
+        text-align: center;
+        padding-bottom: 5rem;  
+      }  
+      .photo-cell {
+        display: flex;
+        justify-content: center;
+        margin-top: 2rem;     
+      }
+      .contacts {
+        justify-content: center;
+      }
+      .name {
+        height: auto;
+        display: block;
+        text-align: center; 
+      }
+      .name span {
+        font-size: 3.5rem;
+        line-height: 1.2;
+      }
+      .job-cell {
+        align-self: auto;
+      }
+      .contacts-cell {
+        align-self: auto;
+      }
+       .footer {
+    padding: 1rem;   /* вместо 1rem 2rem 4rem 2rem */
+         
+  }
+      .footer-title {  
+    line-height: 1.2;         /* уменьшает межстрочный интервал */
+    margin-bottom: 0.1rem;    /* уменьшает отступ до логотипов */
+  }    
+    }
+
+    
+    .section {
+      padding: 1.5rem 2rem;
+      border-bottom: 1px solid #e2e8f0; 
+      background: white;  
+    }
+    .section:last-of-type{
+      border-bottom: none;
+    }
+    h2 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: #D42C2C;
+      border-left: 4px solid #D42C2C;
+      padding-left: 0.75rem;
+    }
+    h3 {
+      font-size: 1.2rem;
+      margin: 0.5rem 0 0.25rem;
+      color: #2d3748;
+    }
+    .place {
+      color: #4a627a;
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+    }
+    ul {
+      margin-left: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+    li {
+      margin-bottom: 0.3rem;
+    }
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      list-style: none;
+      margin-left: 0;
+    }
+    .skills li {
+      background: #eef2f8;
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      color: #1e2a3a;
+    }
+    @media (max-width: 640px) {
+      .section {
+        padding: 1rem;
+      } 
+    } 
+    /* Нижняя плашка */
+.footer {
+  background: #D42C2C;
+  color: white;
+  padding: 2rem 2rem 6rem 2rem;   
+  text-align: center;
+  border-radius: 0 0 24px 24px;
+  
+}
+
+.footer-title {
+  font-size: 1.8rem;
+  font-weight: bold;
+  margin-bottom: 1rem; 
+} 
+
+.footer-contacts {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem; 
+}
+
+.footer-logos {
+  display: flex;
+  gap: 0.8rem;
+  justify-content: center;
+}
+    .footer-logos .social-icon {
+  width: 64px;
+  height: 64px;
+}
+    .footer-logos { 
+  gap: 1.5rem;   /* если нужно больше, поставьте 1.5rem или 2rem */
+} 
+    .content {
+  background: white;
+}
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="name-cell">
+      <div class="name">
+        <span>ИГОРЬ</span>
+        <span>ШАРКОВ</span>
+      </div>
+    </div>
+    <div class="photo-cell">
+      <img class="photo" src="https://lh3.googleusercontent.com/rd-d/ALs6j_HbYBeY-M7QiAerlC_8isoAM6QSNq1sCETG3GcesAFkBPqL6RCJkrUfe-GqDQZpoLyRkPDjKVEKzJqpHFofk8hB6dZ-rb2n_nOk8fXrDDsyaBRKefqpxkfzpJmiMFmXbGLRF8KI2gxBKRWTgjEVhSfsAsF0tx8NUkRISM3HcfI2DE-MPOaRQmyLSNfEjHf4E7enuededEvz0uEG4NWuQuUb-mhuHdQy5nPfRl_XlTV7CW8J7SCTfHrCoakh0KbL5W1rZwdWEZ26ujn2XBqre5xrUnUrHU3XG3xkZjTJuUSZivcspQe8jOqNfTNKw2N2HTeY1Jf5eCfzX-qeRFwUjx1POAPw32QDgsW5OFVUUSvBl2np0Vi2BnoBElmhfpSK41fZJEM_BsstWfWd8st7jOyBmtLRElsT1SuIN4WvLyoyJ2BUcGVpFFAeTjK1YX377bqneV2CkrPzxyJ84PYFl9HYEKrGRWrRFdguHYuHhCYjLq8ZsxBuwhPZxfP9plRckI28D2wipFFoYiyRLeOLpeex9veovXrQY40SNsdw1R6asBunIdaB--4oax92aUR0v-1H17zzd97hi6eOhwqEHgI5RNeb-ATkE7e94f0E1XfAtDuBPq6Qc201CEaGD6wcWjrbkksigge0S3hsoACLMO16GSCF3_9KVhYHLKD9HQlbUIFEMTJRJrtw8FKVUe2fFjDpJBaMWnnW6UIxgEm6dAZTV583IPBNQe6-kJhus5KZB4fmbnRgIT7bOqSZacwOaiL2krHsWSd56KkBsrOSTBbXfjmKLsd-7MWEUqoRcqjMnlvMlZrGHGGnhzku7oq9ILn6WhSjLWAGCBZGaCf5qDP9lcKHQ8gRf5AHa5NkgGS5nvu5KP0-VKW7EhkqqjwDZO5sDk924Uw1LVO2UfaPgr6P9HdyGDyeGHeTADyt4AgyJndmA4GVd_cLaeZbegFdtW2y9gLIQ5AItsrrEYRJioq9L7SpdP2348o58-ut1wf0IsEwqYTujEsMx6vfTkHdxZ3MtLcz693lV9gEpwke3fYNMtr_q5DLy3TgNNo6isX5ADy344lbkHUH-UodvO4108PpRQteOiFKxg_7TmblGY6dW3E=w1860-h900?auditContext=prefetch" alt="Фотография Игоря">
+    </div>
+    <div class="job-cell">
+      <div class="job-title">Редактор, координатор контент-проектов</div> 
+    </div>
+    <div class="contacts-cell">
+      <div class="contacts">
+        <a href="https://vk.ru/iggy.shark" target="_blank">
+          <img src="https://lh3.googleusercontent.com/rd-d/ALs6j_GjkpJh2mW_IHXEv6WEOf9APQyzD7mYOblztsVZtP3kYu5vHevNS_6RcHgLSpsKie0pExBcXh-sfqMkLj3_0_sRWbol3z_EgSZ3FMiPvrx4g-LN87Qqk3FR7dfVAQLP0goqiU8HxRjF5kj5zaimxdfU20iYOZ3XXZesLv9hyvmq18pcei1WazHyG3zjyh982NG5BGC7bcTYZ6phvwBtf6oo_4ahAqSesIFdIa0fNNRL_S6rZviwNsWi_rs0t2rWhXUX1RpBfBxYVplu7rfGmaYb-cGkJitUHhL-YEIYoQn2o0zVDJ70Fa4uMFukFrD_g4QWDSbM-RmOOZYJJQYC3jJCegYUlKiesGTQ1Hcu2onhnp7xpL6bxIUa4Nu1Rj9BAB4X0q5Vd4S1RUXlRbYXaXnVyeLsvAG3tHhmX6XRaNc17d5Y6WLgQGnAA4Lq8_Jd4E3L5PTcbfSUAfjw86U-lRWpq9OMFO_mb9759rqIZasMxtJeJKQ1Sfi30_NPVLkvlwpfIL9Lm7Rjmx9WxPA7_4AyZl6pzCpChRDGaRD5b-JohP6vJrkiYCg4lwk-VE_dLrtoUuOBkWeXfJRoiHLbhn7vt1h3A4Tb5ktpIw3ttkPiexwk9M4o5ff139nvT869QkOEfYM920-qbzx2NJ1xGTDZCs9RPBDwtdzQi4c29W1iY5Pw9f_c5jtsxVhRVSp_8pAtjfWMaqUbL3kcBUbZkVf59mH7SLtW6F_PXTrCBDh_jXKwPhQVNxjZhinmWeSxtzaG-eJK1rBUTNC6hazQ27pFaKv5oxb1VS_tbkrNbmAs6LnYdxoQIaNyHV18TuCmbbH9TpgpLnS6k1dDYPEI_yL_cmdow2HbtryhtH1OO75OW1_hhNTXtcg7md_ATSZHWKmZ_p1z4x6icPsm3bIHzxggSJuEJLE1aWk__mQPVOzV2-KwCU5VCczOQUXU1-EhfhtaHg0XCxneogiQgPgHFIWNsSm-6DD8gTUkCgKnWzYvGFnD7QMCA2DcjYnxjl7B4fDZfDY2o7NXMOHT1r4lxUfzlvh0Y3xmp0NiHOmUkLJpNFJ0lCn3FU0t4tGTpPpyz8OHw5wjb_WLnv88Pyk74GXcXMAm=w1860-h900?auditContext=forDisplay" alt="ВК" class="social-icon">  
+        </a> 
+        <a href="https://max.ru/u/f9LHodD0cOLpbvPH5vnnnF8CIk5_8Z6ITbUhuc730jVVVVSIxFM38VOXPZM" target="_blank">
+          <img src="https://lh3.googleusercontent.com/rd-d/ALs6j_FGalb2O-VPsKIx-EWV9fZULmALX9UFSIwByFKBWt1E89Y6EQ3UtBjv3IL3KzLDcCRmZppwrEv6y6r_psToalccL3U68MkFstGAnlMSyAhTLh95q0HjRbztgGFxIz2_cQa4e5NqzMW8Nm6Z9yu8WwFz9LYk9j3dicroCIxN93CDaDHkZfqAOXgtxCNa2uwbU3yaNz94CV-4BDgIHuAHoPjiwVPNQ46AXG99-h17olqBU84fXBSYy5HkbcHdsGsI4kuecfx2YEKPgPVK7ud6DIF3oCOsVCZP9dExCRJ5fcfgQnmRQg8jbVPQcPUyMFJFYunGrQyYHcMp9uEJzHWCfcqWJ1EYJkJIRUplYSe-FWh9SUzHcLnzljbdyAeHm4YmIysMMpI-Op8zriBn0cN_T9tDIr-Mg2DvQYP-IMGrKDccTw0aJlmNV3-vk-6-YVMNdZaHhd0Zrad8bJ2fhppJ0DOPs1ImBFLr-D9uL1XzfWOTBnKnFbY_8c5R3T4aOBQaI5ntH0Dx-ETbTC1pVW3SVQzr1D728FRhsugq7IV6SW1ExNk9XJEZDhdolaSP5On-h2U1BI-yLt_8_FJYB2nsHc2-EK4vVXVtKRvYpiYGw_YP7RwULDKd65jrEkFi22U38eXwV4evks0t6h9BzQ3--ILmtM1ky42gLcIOnFdUs2P5kqnAXP--7Z7Fr-tNLyyResC9Iqkecf8ISpzdt7OOVKNgxCtXGBRkC7-LLMS0bwmh3TGcBruUOI8EZvleOhCNLGERRwKigxD58rENiNLLipmgD-FRAYLF-RpaGpXY_8frjpRrGwWluaO2tIMe2aTA7KmjXrgF-D7WxOyCFHmYhxkpuSRTTuN5hGxsiFVC83HZSSBVogLSVRasMLA35O-DO_BDhCH2QrSX5tD3GC7IpfptHvVLTYZfx4mrxmBsrWFx3eNdMiA5k-gD2IHhiQI_Wcg0qql2OlBKVPhe0JnDRUsNfoOGvImbyjSEaUtqofWkmp1Va1eYy_M8cDxSVam-AH3IXULZSyiIBt-_a1PRLpJrHd2_IchlvRQ5wxeCdgxnkoYx5In06KGkK7tgkLM7jC9mWkOLOcFwOpYF_92Vrpnt8FwE=w1860-h900?auditContext=prefetch" alt="Мах" class="social-icon">
+        </a>
+        <a href="mailto:iggy@lenta.ru" class="email-link">✉️ iggy@lenta.ru</a>
+      </div>
+    </div>
+  </div>
+
+ <div class="content">
+  <section class="section">
+    <section class="section" style="margin-top: 4px;"> 
+    <h2>Кем работал</h2>
+    <div class="job">
+      <h3>Старший Проект-Менеджер / Редактор</h3>
+      <p class="place">«Радар», стратегическое агентство брендинга и коммуникаций · 2021–2026</p>
+        <ul>
+        <li><strong>Управлял контент-проектами</strong> для Слободы, Металлоинвеста, Минэкономразвития России</li>
+        <li><strong>Вёл соцсети</strong> брендов</li>
+        <li><strong>Координировал работу</strong> команды: копирайтеры, дизайнеры, таргетологи</li>
+        <li><strong>Редактировал и утверждал</strong> тексты и визуалы</li>
+         <li><strong>Писал тексты</strong></li>
+         <li><strong>Контролировал</strong> сроки, качество, тон коммуникации</li>
+<li><strong>Составлял контент-планы</strong></li>
+<li><strong>Анализировал</strong> аудиторию брендов, их конкурентов и инфополе</li>
+<li><strong>Готовил отчёты</strong></li>  
+<li><strong>Вёл коммуникацию с клиентами</strong>: оперативно обменивался информацией, защищал позицию команды</li>   
+<li><strong>Вёл коммуникацию с подрядчиками</strong>: фотографы, блогеры, каналы, сайты, газеты</li>   
+<li><strong>Систематизировал проектную работу</strong>, следил за порядком, составлял инструкции</li>
+      </ul> 
+    </div>
+  </section>
+ 
+
+  <section class="section">
+    <h2>Где учился</h2>
+      <ul> 
+  <li><strong>Школа редакторов</strong>, Бюро Горбунова — 2026</li>
+   <li><strong>Веб-дизайн на Фигме</strong>, Скиллбокс — 2022</li>
+      <li><strong>Копирайтинг для лендингов</strong>, Агентство Продающих Текстов — 2020</li>
+<li> <strong>Контент-маркетинг</strong>, Нетология — 2016</li>
+ <li><strong>Факультет политологии</strong>, МГУ имени Ломоносова — 2014</li>
+</ul>
+  </section>
+
+  
+
+  <section class="section">
+    <h2>Что делаю вне работы</h2>
+    <ul>
+  <li><strong>слушаю</strong> музыку — от синтипопа и дарк-фолка до эмокора и ска-панка</li>
+<li><strong>читаю</strong> художественную литературу и публицистику — особенно 20-30-х годов XX века</li>
+      <li><strong>изучаю</strong> политику, историю, архитектуру, живопись, графику</li>
+     <li><strong>путешествую</strong> по России</li> 
+    </ul> 
+  </section>
+    </div>
+    <div class="footer">
+  <div class="footer-title">Обсудим, чем я могу вам помочь</div>
+  <div class="contacts footer-contacts">
+    <div class="footer-logos">
+    <a href="https://vk.ru/iggy.shark" target="_blank">
+      <img src="https://lh3.googleusercontent.com/rd-d/ALs6j_GjkpJh2mW_IHXEv6WEOf9APQyzD7mYOblztsVZtP3kYu5vHevNS_6RcHgLSpsKie0pExBcXh-sfqMkLj3_0_sRWbol3z_EgSZ3FMiPvrx4g-LN87Qqk3FR7dfVAQLP0goqiU8HxRjF5kj5zaimxdfU20iYOZ3XXZesLv9hyvmq18pcei1WazHyG3zjyh982NG5BGC7bcTYZ6phvwBtf6oo_4ahAqSesIFdIa0fNNRL_S6rZviwNsWi_rs0t2rWhXUX1RpBfBxYVplu7rfGmaYb-cGkJitUHhL-YEIYoQn2o0zVDJ70Fa4uMFukFrD_g4QWDSbM-RmOOZYJJQYC3jJCegYUlKiesGTQ1Hcu2onhnp7xpL6bxIUa4Nu1Rj9BAB4X0q5Vd4S1RUXlRbYXaXnVyeLsvAG3tHhmX6XRaNc17d5Y6WLgQGnAA4Lq8_Jd4E3L5PTcbfSUAfjw86U-lRWpq9OMFO_mb9759rqIZasMxtJeJKQ1Sfi30_NPVLkvlwpfIL9Lm7Rjmx9WxPA7_4AyZl6pzCpChRDGaRD5b-JohP6vJrkiYCg4lwk-VE_dLrtoUuOBkWeXfJRoiHLbhn7vt1h3A4Tb5ktpIw3ttkPiexwk9M4o5ff139nvT869QkOEfYM920-qbzx2NJ1xGTDZCs9RPBDwtdzQi4c29W1iY5Pw9f_c5jtsxVhRVSp_8pAtjfWMaqUbL3kcBUbZkVf59mH7SLtW6F_PXTrCBDh_jXKwPhQVNxjZhinmWeSxtzaG-eJK1rBUTNC6hazQ27pFaKv5oxb1VS_tbkrNbmAs6LnYdxoQIaNyHV18TuCmbbH9TpgpLnS6k1dDYPEI_yL_cmdow2HbtryhtH1OO75OW1_hhNTXtcg7md_ATSZHWKmZ_p1z4x6icPsm3bIHzxggSJuEJLE1aWk__mQPVOzV2-KwCU5VCczOQUXU1-EhfhtaHg0XCxneogiQgPgHFIWNsSm-6DD8gTUkCgKnWzYvGFnD7QMCA2DcjYnxjl7B4fDZfDY2o7NXMOHT1r4lxUfzlvh0Y3xmp0NiHOmUkLJpNFJ0lCn3FU0t4tGTpPpyz8OHw5wjb_WLnv88Pyk74GXcXMAm=w1860-h900?auditContext=forDisplay" alt="ВК" class="social-icon">
+    </a>
+    <a href="https://max.ru/u/f9LHodD0cOLpbvPH5vnnnF8CIk5_8Z6ITbUhuc730jVVVVSIxFM38VOXPZM" target="_blank">
+      <img src="https://lh3.googleusercontent.com/rd-d/ALs6j_FGalb2O-VPsKIx-EWV9fZULmALX9UFSIwByFKBWt1E89Y6EQ3UtBjv3IL3KzLDcCRmZppwrEv6y6r_psToalccL3U68MkFstGAnlMSyAhTLh95q0HjRbztgGFxIz2_cQa4e5NqzMW8Nm6Z9yu8WwFz9LYk9j3dicroCIxN93CDaDHkZfqAOXgtxCNa2uwbU3yaNz94CV-4BDgIHuAHoPjiwVPNQ46AXG99-h17olqBU84fXBSYy5HkbcHdsGsI4kuecfx2YEKPgPVK7ud6DIF3oCOsVCZP9dExCRJ5fcfgQnmRQg8jbVPQcPUyMFJFYunGrQyYHcMp9uEJzHWCfcqWJ1EYJkJIRUplYSe-FWh9SUzHcLnzljbdyAeHm4YmIysMMpI-Op8zriBn0cN_T9tDIr-Mg2DvQYP-IMGrKDccTw0aJlmNV3-vk-6-YVMNdZaHhd0Zrad8bJ2fhppJ0DOPs1ImBFLr-D9uL1XzfWOTBnKnFbY_8c5R3T4aOBQaI5ntH0Dx-ETbTC1pVW3SVQzr1D728FRhsugq7IV6SW1ExNk9XJEZDhdolaSP5On-h2U1BI-yLt_8_FJYB2nsHc2-EK4vVXVtKRvYpiYGw_YP7RwULDKd65jrEkFi22U38eXwV4evks0t6h9BzQ3--ILmtM1ky42gLcIOnFdUs2P5kqnAXP--7Z7Fr-tNLyyResC9Iqkecf8ISpzdt7OOVKNgxCtXGBRkC7-LLMS0bwmh3TGcBruUOI8EZvleOhCNLGERRwKigxD58rENiNLLipmgD-FRAYLF-RpaGpXY_8frjpRrGwWluaO2tIMe2aTA7KmjXrgF-D7WxOyCFHmYhxkpuSRTTuN5hGxsiFVC83HZSSBVogLSVRasMLA35O-DO_BDhCH2QrSX5tD3GC7IpfptHvVLTYZfx4mrxmBsrWFx3eNdMiA5k-gD2IHhiQI_Wcg0qql2OlBKVPhe0JnDRUsNfoOGvImbyjSEaUtqofWkmp1Va1eYy_M8cDxSVam-AH3IXULZSyiIBt-_a1PRLpJrHd2_IchlvRQ5wxeCdgxnkoYx5In06KGkK7tgkLM7jC9mWkOLOcFwOpYF_92Vrpnt8FwE=w1860-h900?auditContext=prefetch" alt="Мах" class="social-icon"> 
+    </a> </div>
+    <a href="mailto:iggy@lenta.ru" class="email-link">✉️ iggy@lenta.ru</a>
+  </div>
+</div>
+</div>
+</body>
+</html>
